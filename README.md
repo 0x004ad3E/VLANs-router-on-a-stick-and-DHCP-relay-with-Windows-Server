@@ -106,7 +106,7 @@ Relay on the VLAN 30 interface is optional. The server sits in VLAN 30, so it he
 5. GIADDR is the IP of the router interface that heard the request. Windows DHCP picks the scope whose subnet contains it.
 6. The same design scales: 100 VLANs can share one central DHCP server.
 
-**Test yourself** (answers in the toggles)
+**Test yourself**
 
 - You add a second DHCP server at 192.168.30.20. What do you change?
 
