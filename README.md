@@ -4,7 +4,8 @@
 
 One Windows Server hands out IP addresses to three separate networks (VLANs), even though it is plugged into only one of them.
 
-&#91;embedded content: Example network · 1 router, 1 switch, 3 VLANs\]
+<img width="1344" height="784" alt="grafik" src="https://github.com/user-attachments/assets/9fa37001-4df3-487d-9362-1eff67116e7c" />
+
 
 Each VLAN is its own IP subnet. The router has a gateway address in every VLAN, and one trunk cable links it to the switch.
 
@@ -25,7 +26,8 @@ Remember it as: **switch = VLANs, router = VLANs + subnets, Windows DHCP = subne
 
 The router knows the three networks because you configure them. On its single LAN port you create one virtual sub-interface per VLAN, each with a gateway IP. This setup is called **router-on-a-stick**.
 
-&#91;embedded content: Router-on-a-stick · 1 port, 3 sub-interfaces\]
+<img width="1344" height="608" alt="grafik" src="https://github.com/user-attachments/assets/1d49763b-7f44-411b-9fb9-4bbbf2e97c8b" />
+
 
 The switch tags every frame on the trunk with its VLAN ID. The router reads the tag and passes the frame to the matching sub-interface. Once the interfaces are up, the three subnets show up in the routing table as directly connected, so you add no static routes.
 
@@ -48,7 +50,8 @@ Windows Server does not discover the three networks on its own. You create one s
 
 A new client has no IP address, so it shouts a broadcast. Broadcasts never cross a router. **DHCP relay** (Cisco calls it *IP helper*) lets the router pick up that broadcast and send it straight to the DHCP server.
 
-&#91;embedded content: DHCP relay sequence · client in VLAN 10\]
+<img width="1344" height="806" alt="grafik" src="https://github.com/user-attachments/assets/17112d69-c6c7-40ab-b929-6793861d1fa6" />
+
 
 The router uses two separate things to deliver step 3:
 
@@ -61,7 +64,8 @@ The reply comes back to the GIADDR address (192.168.10.1). The router then passe
 
 **GIADDR** (Gateway IP Address) is a field inside every DHCP message. When the router relays a request, it writes into GIADDR the IP of the interface that heard the client. That is the only clue the server gets about where the client lives.
 
-&#91;embedded content: Scope selection · request from VLAN 10\]
+<img width="1344" height="564" alt="grafik" src="https://github.com/user-attachments/assets/f24b54a9-a817-4c4c-ad83-db67a5810458" />
+
 
 | GIADDR received | Scope chosen | Client gets |
 | --- | --- | --- |
